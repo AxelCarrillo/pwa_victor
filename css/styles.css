@@ -1,0 +1,232 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fefefe;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  align-items: center;
+  background: linear-gradient(90deg, #ff6600, #ff9933);
+  color: white;
+  padding: 15px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  align-items: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* Botón hamburguesa */
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* Navegación */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+  transition: max-height 0.3s ease;
+}
+
+nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  background-color: rgba(255,255,255,0.9);
+  color: #ff6600;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+nav button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Iconos de botones */
+nav button .icon {
+  font-size: 1.2rem;
+}
+
+/* Main content */
+main#content {
+  flex: 1;
+  padding: 20px;
+}
+
+.welcome {
+  text-align: center;
+  padding: 20px;
+}
+
+.welcome h2 {
+  font-size: 1.6rem;
+  color: #ff6600;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  color: #555;
+}
+
+.welcome-img {
+  max-width: 80%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Media queries para móviles */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.4rem;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    flex-direction: column;
+    overflow: hidden;
+    max-height: 0;
+  }
+
+  nav.active {
+    max-height: 500px;
+  }
+
+  nav button {
+    justify-content: center;
+    width: 90%;
+    margin: 8px auto;
+    font-size: 1rem;
+  }
+
+  .welcome-img {
+    max-width: 100%;
+  }
+}
+
+/* Necesitas esta importación para los íconos (settings, etc.) */
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
+}
+
+/* 1. Variables y Estilos Base */
+:root {
+  --titlebar-height: 40px; /* Altura estándar de la barra */
+  --header-bg: #4CAF50;    /* Color del tema */
+}
+
+/* 2. Estilos para la Barra de Título Personalizada */
+#title-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2000; /* Asegura que esté por encima de todo */
+  background-color: var(--header-bg);
+  color: white;
+  
+  /* Usa la variable de entorno para la altura, si no está disponible, usa el valor estándar */
+  height: env(titlebar-area-height, var(--titlebar-height));
+  line-height: env(titlebar-area-height, var(--titlebar-height));
+  display: flex;
+  align-items: center;
+}
+
+.drag-region {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  
+  /* Permite que esta área mueva la ventana (el truco de WCO) */
+  -webkit-app-region: drag; 
+  
+  /* Ajusta el padding para no superponerse con los controles del sistema */
+  padding-left: env(titlebar-area-x, 15px); /* Posición inicial del contenido */
+  width: env(titlebar-area-width, 100%); /* Ancho disponible para el contenido */
+  box-sizing: border-box;
+}
+
+/* 3. Controles y Contenido de la Aplicación */
+.app-controls button,
+.app-icon-small {
+  /* Deshabilita el arrastre en elementos interactivos */
+  -webkit-app-region: no-drag; 
+  cursor: pointer;
+}
+
+.app-icon-small {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+#btn-settings {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5em;
+  padding: 5px;
+  margin-right: 5px; /* Pequeño margen para separarlo del borde del sistema */
+}
+
+/* 4. Posicionamiento del Contenido Principal */
+#app-nav {
+  position: sticky;
+  top: env(titlebar-area-height, var(--titlebar-height)); /* Posiciona justo debajo de la barra */
+  z-index: 1000;
+  background-color: #f8f8f8;
+  /* Otros estilos de tu nav */
+}
+
+#content {
+  /* Empuja el contenido principal hacia abajo para compensar la barra de título + nav */
+  padding-top: calc(env(titlebar-area-height, var(--titlebar-height)) + 50px); /* 50px es un estimado de la altura de tu nav */
+}

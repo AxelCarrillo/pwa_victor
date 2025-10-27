@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodLink Express</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <script type="module" src="app.js" defer></script>
+</head>
+<body>
+  
+  <header id="title-bar">
+    <div class="drag-region">
+      
+      <div class="app-info">
+        <span class="app-icon-title" title="FoodLink Express - Icono e Información">
+          <img src="icons/icon-192.png" alt="FL" class="app-icon-small">
+          FoodLink Express
+        </span>
+      </div>
+
+      <div class="app-controls">
+        <button id="btn-settings" title="Configuraciones y más">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+        
+        </div>
+    </div>
+  </header>
+
+  <nav id="app-nav">
+    <button data-view="dashboard"><span class="icon">🏠</span>Dashboard</button>
+    <button data-view="mapa"><span class="icon">🗺️</span>Mapa</button>
+    <button data-view="gestion"><span class="icon">🛠️</span>Gestión</button>
+    <button data-view="tracking"><span class="icon">📦</span>Tracking</button>
+    <button data-view="perfil"><span class="icon">👤</span>Perfil</button>
+  </nav>
+
+  <main id="content">
+    <section class="welcome">
+      <h2>Bienvenido a FoodLink Express</h2>
+      <p>Gestiona tus pedidos, rastrea tus envíos y mantente conectado con tus entregas de manera fácil y rápida.</p>
+      <img src="icons/icon-192.png" alt="Delivery" class="welcome-img">
+    </section>
+  </main>
+
+  <script>
+    // Tu script simple para abrir/cerrar menú en móvil lo reubicamos a app.js o lo eliminamos
+    // si la navegación se vuelve siempre visible o se gestiona de otra forma en escritorio.
+    // Lo mantendremos en el app.js, que tiene el `defer` en el <head>.
+
+    // Lógica para el botón de Configuración (lo ideal es que esté en app.js)
+    document.addEventListener('DOMContentLoaded', () => {
+        const settingsButton = document.getElementById('btn-settings');
+        settingsButton.addEventListener('click', () => {
+            console.log('Abriendo configuraciones...');
+            // Lógica para mostrar menú/modal de configuraciones
+        });
+    });
+  </script>
+</body>
+</html>
